@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    TripCalc Automation Framework - TestNG Suite Configuration
+    Author: CTS Automation Team
+    Version: 1.0
+    Description: Industry-standard TestNG configuration for Selenium automation
+-->
+
+<suite name="TripCalc Automation Test Suite" verbose="1">
+    
+    <!-- Suite-level Parameters -->
+    <parameter name="browser" value="chrome"/>
+    <parameter name="environment" value="QA"/>
+    
+    <!-- Listeners for enhanced reporting and logging -->
+    <listeners>
+        <listener class-name="org.testng.reporters.EmailableReporter"/>
+        <listener class-name="org.testng.reporters.XMLReporter"/>
+    </listeners>
+    
+    <!-- All Tests in Sequential Order -->
+    <test name="TripCalc Automation - All Tests" preserve-order="true">
+        <classes>
+            <!-- Hotel Tests -->
+            <class name="com.cts.tripcalc.tests.HotelTest">
+                <methods>
+                    <include name="testHotelSearchWithFiltersAndSorting"/>
+                    <include name="testHotelSearchReturnsResults"/>
+                </methods>
+            </class>
+            
+            <!-- Cruise Tests -->
+            <class name="com.cts.tripcalc.tests.CruiseTest">
+                <methods>
+                    <include name="testCruiseSearchAndDetailsExtraction"/>
+                    <include name="testCruiseLanguagesAvailable"/>
+                    <include name="testShipDetailsComplete"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+</suite>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Property>
+        <Property name="LOG_DIR">test-output/logs</Property>
+    </Properties>
+    
+    <Appenders>
+        <!-- Console Appender -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+        </Console>
+        
+        <!-- File Appender -->
+        <RollingFile name="FileLogger" fileName="${LOG_DIR}/automation.log"
+                     filePattern="${LOG_DIR}/automation-%d{yyyy-MM-dd}-%i.log">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="10MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+    
+    <Loggers>
+        <!-- Root Logger -->
+        <Root level="error">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileLogger"/>
+        </Root>
+        
+        <!-- Framework Loggers -->
+        <Logger name="com.cts.tripcalc" level="info" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="FileLogger"/>
+        </Logger>
+        
+        <!-- Suppress Selenium/WebDriver warnings -->
+        <Logger name="org.openqa.selenium" level="off" additivity="false">
+            <AppenderRef ref="FileLogger"/>
+        </Logger>
+        
+        <Logger name="org.openqa.selenium.devtools" level="off" additivity="false"/>
+        <Logger name="org.openqa.selenium.chromium" level="off" additivity="false"/>
+        
+        <!-- Suppress WebDriverManager -->
+        <Logger name="io.github.bonigarcia" level="off" additivity="false"/>
+        
+        <!-- Suppress TestNG -->
+        <Logger name="org.testng" level="off" additivity="false"/>
+    </Loggers>
+</Configuration>

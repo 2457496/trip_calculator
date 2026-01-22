@@ -1,0 +1,6 @@
+com\cts\tripcalc\pages\HotelResultsPage.class
+com\cts\tripcalc\utils\ExtentManager.class
+com\cts\tripcalc\utils\ScreenshotUtil.class
+com\cts\tripcalc\pages\CruisePage.class
+com\cts\tripcalc\pages\HotelSearchPage.class
+com\cts\tripcalc\utils\ConfigReader.class
